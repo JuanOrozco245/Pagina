@@ -10,11 +10,11 @@
     },
     "imagenes": [
       {
-        "src": "/imagenes/portadas/portada-principal-2.webp",
-        "nota": "Imagen principal 2",
-        "proporcion": 1.9064,
+        "src": "/imagenes/portadas/portada-manos-luz.webp",
+        "nota": "Fondo última versión",
+        "proporcion": 1.9075,
         "posicion": 50,
-        "posicionMovil": 64
+        "posicionMovil": 66
       }
     ],
     "segundosPorImagen": 8,
@@ -22,7 +22,7 @@
     "tema": "claro"
   },
   "bannerMarca": {
-    "imagen": "/imagenes/banners/banner-marca.webp",
+    "imagen": "/imagenes/banners/banner-marca-z.webp",
     "antetitulo": "Nuestra esencia",
     "titulo": "El cenit es el punto más alto del cielo",
     "texto": "Formas limpias, brillo cálido y detalles que se notan de cerca. Piezas pensadas para acompañarte todos los días.",

@@ -5,7 +5,7 @@
   line-height: 1;
   color: currentColor;
 }
-.diamante { width: 34px; height: 30px; margin-bottom: 6px; }
+.monograma { display: block; width: 58px; height: auto; margin: -6px 0 2px; }
 .texto {
   font-family: var(--serif);
   font-weight: 400;
@@ -21,12 +21,24 @@
   margin-right: -0.62em;
   margin-top: 6px;
 }
-.grande .diamante { width: 40px; height: 35px; }
+.grande .monograma { width: 68px; }
 .grande .texto { font-size: 44px; }
 .grande .subtexto { font-size: 14px; }
 
 @media (max-width: 900px) {
-  .normal .diamante { width: 24px; height: 21px; margin-bottom: 4px; }
+  .normal .monograma { width: 38px; margin: -4px 0 2px; }
   .normal .texto { font-size: 26px; }
   .normal .subtexto { font-size: 10px; margin-top: 4px; }
+}
+
+/* Transición entre logo completo y solo la Z */
+.monograma { transition: width 0.45s ease, margin 0.45s ease; }
+.texto, .subtexto { max-height: 60px; overflow: hidden; transition: opacity 0.3s ease, max-height 0.45s ease, margin 0.45s ease; }
+.compacto .texto, .compacto .subtexto { opacity: 0; max-height: 0; margin-top: 0; }
+.compacto .monograma { width: 84px; margin: 4px 0 0; }
+@media (max-width: 900px) {
+  .normal.compacto .monograma { width: 58px; margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .monograma, .texto, .subtexto { transition: none; }
 }

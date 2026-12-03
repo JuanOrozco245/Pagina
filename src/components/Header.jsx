@@ -64,7 +64,7 @@ export default function Header() {
           </nav>
 
           <Link href="/" className={styles.logo} aria-label="Zenit, inicio">
-            <Logo />
+            <Logo soloMonograma={!sobrePortada} />
           </Link>
 
           <div className={styles.acciones}>

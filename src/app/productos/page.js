@@ -1,10 +1,12 @@
 import Catalogo from '@/components/catalogo/Catalogo';
 import { categorias, todosLosProductos } from '@/lib/datos';
-import estilos from '@/data/estilos.json';
+import todosLosEstilos from '@/data/estilos.json';
 
 export const metadata = { title: 'Catálogo', description: 'Todas las joyas Zenit.' };
 
 export default async function Productos({ searchParams }) {
+  // Solo se muestran los estilos que tienen al menos un producto.
+  const estilos = todosLosEstilos.filter((e) => todosLosProductos().some((x) => x.estilo === e.slug));
   const p = await searchParams;
   const inicial = {
     publico: p.para === 'ella' || p.para === 'el' ? p.para : 'todos',

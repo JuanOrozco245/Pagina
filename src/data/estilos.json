@@ -14,5 +14,9 @@
   {
     "slug": "naturaleza",
     "nombre": "Naturaleza"
+  },
+  {
+    "slug": "clasicos",
+    "nombre": "Clásicos"
   }
 ]
