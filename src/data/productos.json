@@ -1,0 +1,410 @@
+[
+  {
+    "slug": "topos-trebol",
+    "nombre": "Topos Trébol",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-trebol.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Trébol de cuatro hojas con textura radial que atrapa la luz desde cualquier ángulo.",
+    "estilo": "naturaleza",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-rayo",
+    "nombre": "Topos Rayo",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-rayo.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Rayo de líneas limpias y carácter atrevido, para un toque moderno.",
+    "estilo": "celestiales",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-estrella",
+    "nombre": "Topos Estrella",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-estrella.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Estrella de cinco puntas con acabado pulido brillante.",
+    "estilo": "celestiales",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-flor-relieve",
+    "nombre": "Topos Flor en relieve",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-flor-relieve.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Flor de pétalos en relieve con un centro esférico que resalta su volumen.",
+    "estilo": "naturaleza",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-corazon-radiante",
+    "nombre": "Topos Corazón radiante",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-corazon-radiante.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Corazón con grabado radial que crea destellos al moverse.",
+    "estilo": "corazones",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-cruz-destello",
+    "nombre": "Topos Cruz destello",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-cruz-destello.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Cruz delicada con piedras brillantes a lo largo de sus brazos.",
+    "estilo": "cruces",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-luna",
+    "nombre": "Topos Luna",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-luna.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Media luna de líneas suaves y acabado pulido.",
+    "estilo": "celestiales",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-sol",
+    "nombre": "Topos Sol",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-sol.webp"
+    ],
+    "destacado": true,
+    "disponible": true,
+    "descripcion": "Disco solar con grabado radial y borde definido.",
+    "estilo": "celestiales",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-alas",
+    "nombre": "Topos Alas",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-alas.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Alas con plumas finamente grabadas, ligeras y llenas de detalle.",
+    "estilo": "naturaleza",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-huella",
+    "nombre": "Topos Huella",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-huella.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Huella de textura satinada, para quienes llevan a sus mascotas en el corazón.",
+    "estilo": "naturaleza",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-flor-lisa",
+    "nombre": "Topos Flor lisa",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-flor-lisa.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Flor de cinco pétalos redondeados con acabado pulido y minimalista.",
+    "estilo": "naturaleza",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-cruz-grabada",
+    "nombre": "Topos Cruz grabada",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-cruz-grabada.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Cruz con grabado tradicional que le da carácter y tradición.",
+    "estilo": "cruces",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-cruz-lisa",
+    "nombre": "Topos Cruz lisa",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-cruz-lisa.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Cruz sencilla de acabado pulido, un clásico para todos los días.",
+    "estilo": "cruces",
+    "publico": "unisex",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-corazon-calado",
+    "nombre": "Topos Corazón calado",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-corazon-calado.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Corazón calado de contorno fino, ligero y delicado.",
+    "estilo": "corazones",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-corazon-clasico",
+    "nombre": "Topos Corazón clásico",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-corazon-clasico.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Corazón abombado de acabado espejo, un clásico atemporal.",
+    "estilo": "corazones",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-corazon-lineas",
+    "nombre": "Topos Corazón de líneas",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-corazon-lineas.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Corazón con líneas grabadas que juegan con la luz.",
+    "estilo": "corazones",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  },
+  {
+    "slug": "topos-corazon-perlado",
+    "nombre": "Topos Corazón perlado",
+    "categoria": "topos",
+    "precio": null,
+    "imagenes": [
+      "/imagenes/productos/topos-corazon-perlado.webp"
+    ],
+    "destacado": false,
+    "disponible": true,
+    "descripcion": "Corazón calado con borde de pequeñas esferas que le dan textura.",
+    "estilo": "corazones",
+    "publico": "ella",
+    "caracteristicas": [
+      {
+        "nombre": "Material",
+        "valor": "Oro de 18 kilates"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "0,8 g"
+      }
+    ]
+  }
+]

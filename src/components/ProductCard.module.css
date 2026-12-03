@@ -1,0 +1,32 @@
+.tarjeta { display: block; animation: aparecerTarjeta 0.5s ease both; }
+@keyframes aparecerTarjeta { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.enlaceImagen { position: absolute; inset: 0; display: block; }
+.info { display: block; }
+.imagen {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--fondo-2);
+}
+.imagen img {
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tarjeta:hover .imagen img { transform: scale(1.045); }
+@media (prefers-reduced-motion: reduce) { .tarjeta { animation: none; } }
+.info { padding-top: 16px; text-align: center; }
+.info h3 { font-family: var(--titulo); font-size: 16px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; }
+.material {
+  margin: 6px 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acento);
+}
+.precio { margin: 0; font-size: 14px; color: var(--texto-suave); }
+
+@media (max-width: 600px) {
+  .info h3 { font-size: 14px; }
+  .material { font-size: 10px; letter-spacing: 0.14em; }
+  .precio { font-size: 13px; }
+}

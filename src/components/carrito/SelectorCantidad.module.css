@@ -1,0 +1,7 @@
+.selector { display: inline-flex; align-items: center; border: 1px solid var(--linea); height: 48px; }
+.selector button { width: 44px; height: 100%; background: none; border: 0; font-size: 18px; cursor: pointer; transition: background var(--transicion); }
+.selector button:hover { background: var(--fondo-3); }
+.selector span { min-width: 32px; text-align: center; font-size: 15px; }
+.pequeno { height: 34px; }
+.pequeno button { width: 32px; font-size: 16px; }
+.pequeno span { min-width: 24px; font-size: 14px; }

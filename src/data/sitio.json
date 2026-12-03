@@ -1,0 +1,34 @@
+{
+  "nombre": "Zenit",
+  "whatsapp": "",
+  "portada": {
+    "antetitulo": "Colección",
+    "titulo": "",
+    "boton": {
+      "texto": "Ver todos los productos",
+      "enlace": "/productos"
+    },
+    "imagenes": [
+      {
+        "src": "/imagenes/portadas/portada-principal-2.webp",
+        "nota": "Imagen principal 2",
+        "proporcion": 1.9064,
+        "posicion": 50,
+        "posicionMovil": 64
+      }
+    ],
+    "segundosPorImagen": 8,
+    "alineacion": "izquierda",
+    "tema": "claro"
+  },
+  "bannerMarca": {
+    "imagen": "/imagenes/banners/banner-marca.webp",
+    "antetitulo": "Nuestra esencia",
+    "titulo": "El cenit es el punto más alto del cielo",
+    "texto": "Formas limpias, brillo cálido y detalles que se notan de cerca. Piezas pensadas para acompañarte todos los días.",
+    "boton": {
+      "texto": "Acerca de Zenit",
+      "enlace": "/nosotros"
+    }
+  }
+}

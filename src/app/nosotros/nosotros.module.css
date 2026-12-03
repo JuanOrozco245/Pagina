@@ -1,0 +1,32 @@
+.cabecera {
+  text-align: center;
+  padding: clamp(56px, 8vw, 120px) 0 clamp(40px, 5vw, 72px);
+  background: linear-gradient(180deg, var(--fondo-2), var(--fondo));
+}
+.cabecera h1 { font-size: clamp(42px, 6vw, 80px); max-width: 16ch; margin: 18px auto 0; }
+
+.historia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  padding-bottom: clamp(64px, 8vw, 120px);
+}
+.imagen { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.imagen img { object-fit: cover; }
+.texto p { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.4; margin: 0 0 24px; }
+.texto .pendiente {
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--texto-suave);
+  border-left: 1px dashed var(--oro);
+  padding-left: 16px;
+}
+
+.contacto { background: var(--fondo-2); text-align: center; padding: clamp(64px, 8vw, 120px) 0; }
+.contacto h2 { font-size: clamp(34px, 4.4vw, 54px); margin: 14px 0 12px; }
+.contacto p:not(:global(.antetitulo)) { color: var(--texto-suave); margin: 0 0 32px; }
+
+@media (max-width: 800px) {
+  .historia { grid-template-columns: 1fr; }
+}

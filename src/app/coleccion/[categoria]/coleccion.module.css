@@ -1,0 +1,29 @@
+.cabecera {
+  padding: clamp(40px, 6vw, 88px) 0 clamp(28px, 3vw, 40px);
+  text-align: center;
+  background: linear-gradient(180deg, var(--fondo-2), var(--fondo));
+}
+.migas { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); }
+.migas span { margin: 0 8px; color: var(--oro); }
+.migas a:hover { color: var(--acento); }
+.cabecera h1 { font-family: var(--titulo); font-weight: 300; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(40px, 5.6vw, 72px); margin: 18px 0 10px; }
+.cabecera > div > p { margin: 0 auto; max-width: 44ch; color: var(--texto-suave); }
+
+.tabs { display: flex; justify-content: center; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
+.tabs a {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: 1px solid var(--linea);
+  transition: border-color var(--transicion);
+}
+.tabs a:hover { border-color: var(--oro); }
+.tabs a.tabActivo { border-color: var(--texto); }
+
+.listado { padding: clamp(32px, 4vw, 56px) 0 clamp(72px, 9vw, 128px); }
+.conteo { font-size: 13px; color: var(--texto-suave); margin: 0 0 24px; text-align: right; }
+
+.vacio { text-align: center; max-width: 520px; margin: 0 auto; padding: 48px 0; }
+.vacio h2 { font-size: clamp(32px, 4vw, 44px); margin: 12px 0 14px; }
+.vacio > p:not(:global(.antetitulo)) { color: var(--texto-suave); margin: 0 0 32px; }

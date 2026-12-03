@@ -1,0 +1,31 @@
+.contenedor { position: absolute; inset: 0; animation: acercar 9s ease-out both; }
+@keyframes acercar { from { transform: scale(1.05); } to { transform: scale(1); } }
+
+/* Cada imagen está encima de la anterior; la activa se ve y las demás se desvanecen lentamente */
+.diapositiva {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+.activa { opacity: 1; }
+
+.escena {
+  position: absolute;
+  left: var(--x);
+  top: 50%;
+  /* "cover" con la proporción de la imagen: siempre llena la pantalla, sin bordes */
+  width: max(100%, 100svh * var(--prop));
+  height: max(100%, 100vw / var(--prop));
+  transform: translate(calc(-1 * var(--x)), -50%);
+}
+.imagen { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 700px) {
+  .escena { left: var(--xm); transform: translate(calc(-1 * var(--xm)), -50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contenedor { animation: none; }
+  .diapositiva { transition: none; }
+}

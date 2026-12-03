@@ -1,0 +1,16 @@
+import Catalogo from '@/components/catalogo/Catalogo';
+import { categorias, todosLosProductos } from '@/lib/datos';
+import estilos from '@/data/estilos.json';
+
+export const metadata = { title: 'Catálogo', description: 'Todas las joyas Zenit.' };
+
+export default async function Productos({ searchParams }) {
+  const p = await searchParams;
+  const inicial = {
+    publico: p.para === 'ella' || p.para === 'el' ? p.para : 'todos',
+    categoria: typeof p.categoria === 'string' && categorias.some((c) => c.slug === p.categoria) ? p.categoria : 'todos',
+    estilos: typeof p.estilo === 'string' ? p.estilo.split(',').filter((s) => estilos.some((e) => e.slug === s)) : [],
+    orden: typeof p.orden === 'string' ? p.orden : 'destacados',
+  };
+  return <Catalogo key={JSON.stringify(inicial)} productos={todosLosProductos()} categorias={categorias} estilos={estilos} inicial={inicial} />;
+}

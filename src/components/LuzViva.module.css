@@ -1,0 +1,66 @@
+/* Zona del haz de luz (entre las yemas de los dedos): 51%–65% del ancho de la imagen */
+.haz {
+  position: absolute;
+  left: 51%;
+  width: 14%;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 50% 58% at 50% 40%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 58% at 50% 40%, #000 35%, transparent 100%);
+}
+
+/* Copia del mismo trozo de la foto, alineada exactamente encima */
+.copia {
+  position: absolute;
+  inset: 0;
+  background-size: calc(100% / 0.14) 100%;
+  background-position: 59.3% 0; /* 0.51 / (1 - 0.14) */
+  background-repeat: no-repeat;
+}
+
+/* Pulso: el haz se ilumina y se calma */
+.pulso {
+  filter: brightness(1.35) saturate(1.25);
+  animation: pulso 4.5s ease-in-out infinite;
+}
+@keyframes pulso {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Estrías de luz que suben por el haz */
+.estrias {
+  filter: brightness(1.6) saturate(1.3);
+  -webkit-mask-image: url('/imagenes/efectos/luz-estrias.png');
+  mask-image: url('/imagenes/efectos/luz-estrias.png');
+  -webkit-mask-size: 100% 60%;
+  mask-size: 100% 60%;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+  animation: subir 7s linear infinite;
+}
+@keyframes subir {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to { -webkit-mask-position: 0 -300%; mask-position: 0 -300%; }
+}
+
+/* Núcleo cálido junto a las yemas, que respira */
+.nucleo {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 8%;
+  height: 46%;
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse 50% 50% at 50% 45%, rgba(255, 236, 205, 0.9), rgba(255, 196, 125, 0.4) 45%, rgba(255, 180, 110, 0) 75%);
+  animation: respirar 4.5s ease-in-out infinite;
+}
+@keyframes respirar {
+  0%, 100% { opacity: 0.1; transform: scale(0.9); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulso, .estrias, .nucleo { animation: none; }
+}

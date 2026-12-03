@@ -1,0 +1,36 @@
+.boton {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 0;
+  background: rgba(246, 236, 230, 0.94);
+  color: var(--texto);
+  font-family: var(--titulo);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.icono { width: 16px; height: 16px; }
+:global(.tarjeta-producto):hover .boton, .boton:focus-visible { opacity: 1; transform: none; }
+.boton:hover { background: var(--texto); color: var(--sobre-texto); }
+.listo, .listo:hover { background: var(--verde); color: #fff; opacity: 1; transform: none; }
+
+/* En pantallas táctiles no hay "hover": se muestra un botón redondo siempre visible */
+@media (hover: none) {
+  .boton { left: auto; right: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; opacity: 1; transform: none; }
+  .texto { display: none; }
+  .listo { width: auto; padding: 0 14px; border-radius: 20px; }
+  .listo .texto { display: inline; }
+  .listo .icono { display: none; }
+}

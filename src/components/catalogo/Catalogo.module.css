@@ -1,0 +1,163 @@
+.catalogo { padding: 18px 0 clamp(72px, 9vw, 128px); }
+
+/* Encabezado compacto */
+.encabezado { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 6px 0 14px; }
+.encabezado h1 { font-family: var(--titulo); font-weight: 300; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(20px, 2vw, 26px); order: -1; }
+.encabezado h1 span { color: var(--texto-suave); font-size: 0.75em; letter-spacing: 0.02em; }
+.migas { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); }
+.migas span { margin: 0 6px; color: var(--oro); }
+.migas a:hover { color: var(--acento); }
+
+/* Para quién: Todo · Ella · Él */
+.publicos { display: flex; gap: 28px; margin: 4px 0 14px; }
+.publicos button {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font-family: var(--titulo);
+  font-size: clamp(16px, 1.5vw, 19px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+.publicos button small { font-family: var(--sans); font-size: 11px; letter-spacing: 0; margin-left: 4px; color: var(--texto-suave); }
+.publicos button:hover { color: var(--texto); }
+.publicos button.publicoActivo { color: var(--texto); border-bottom-color: var(--oro); }
+
+/* Barra de filtros */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  margin-bottom: 28px;
+}
+.categorias { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.categorias::-webkit-scrollbar { display: none; }
+.categorias button, .disparador, .ordenar select, .botonFiltrosMovil {
+  font-family: var(--titulo);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  height: 38px;
+  padding: 0 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--texto);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--transicion), background var(--transicion), color var(--transicion);
+}
+.categorias button small { color: var(--texto-suave); font-family: var(--sans); font-size: 11px; margin-left: 3px; }
+.categorias button:hover { border-color: var(--linea); }
+.categorias button.activa { background: var(--texto); color: var(--sobre-texto); }
+.categorias button.activa small { color: var(--fondo-3); }
+
+.controles { display: flex; gap: 8px; align-items: center; }
+.disparador, .ordenar select { border-color: var(--linea); }
+.disparador:hover, .ordenar select:hover { border-color: var(--oro); }
+.ordenar select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 18px) 16px, calc(100% - 13px) 16px; background-size: 5px 5px; background-repeat: no-repeat; }
+
+.desplegable { position: relative; }
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 220px;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  box-shadow: 0 16px 40px rgba(40, 24, 14, 0.12);
+  padding: 8px;
+  animation: abrirMenu 0.2s ease;
+}
+@keyframes abrirMenu { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.menu label, .opcion { display: flex; align-items: center; gap: 10px; padding: 9px 10px; cursor: pointer; font-size: 15px; }
+.menu label:hover, .opcion:hover { background: var(--fondo-2); }
+.menu small, .opcion small { margin-left: auto; color: var(--texto-suave); font-size: 12px; }
+.menu input, .opcion input { accent-color: var(--texto); width: 16px; height: 16px; }
+.sinResultados { opacity: 0.4; cursor: default; }
+
+.botonFiltrosMovil { display: none; border-color: var(--texto); }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 24px; }
+.etiquetas button { font-size: 13px; padding: 6px 12px; background: var(--fondo-2); border: 1px solid var(--linea); cursor: pointer; }
+.etiquetas button span { margin-left: 4px; }
+.etiquetas .limpiar { background: none; border: 0; text-decoration: underline; color: var(--texto-suave); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 52px) clamp(14px, 2vw, 26px);
+}
+.vacio { text-align: center; padding: 64px 0; }
+.vacio h2 { font-family: var(--titulo); font-weight: 300; text-transform: uppercase; font-size: clamp(24px, 3vw, 34px); margin: 10px 0 24px; }
+
+/* Botón lateral flotante (cuando bajas) */
+.lateral {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 12px;
+  background: var(--texto);
+  color: var(--sobre-texto);
+  border: 0;
+  cursor: pointer;
+  transform: translate(110%, -50%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background var(--transicion);
+}
+.lateral svg { width: 20px; height: 20px; }
+.lateral span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titulo); font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+.lateral b { min-width: 20px; height: 20px; border-radius: 10px; background: var(--verde); font-size: 11px; font-weight: 500; line-height: 20px; text-align: center; }
+.lateral:hover { background: var(--acento); }
+.lateralVisible { transform: translate(0, -50%); box-shadow: -6px 6px 24px rgba(40, 24, 14, 0.2); }
+
+/* Panel lateral */
+.capa { position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.capaFondo { position: absolute; inset: 0; background: rgba(40, 24, 14, 0.3); opacity: 0; transition: opacity 0.35s ease; }
+.panel {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(90vw, 380px);
+  background: var(--fondo);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.45s;
+}
+.capaAbierta { pointer-events: auto; }
+.capaAbierta .capaFondo { opacity: 1; }
+.capaAbierta .panel { transform: none; visibility: visible; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.panel header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--linea); }
+.panel h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; letter-spacing: 0.08em; font-size: 18px; }
+.cerrar { background: none; border: 0; font-size: 32px; line-height: 1; width: 40px; height: 40px; cursor: pointer; margin-right: -10px; }
+.panelCuerpo { flex: 1; overflow-y: auto; padding: 8px 14px; }
+.panelCuerpo fieldset { border: 0; margin: 0; padding: 16px 0; border-bottom: 1px solid var(--linea); }
+.panelCuerpo legend { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--acento); padding: 0 10px 8px; }
+.panel footer { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 16px 24px 22px; border-top: 1px solid var(--linea); background: var(--fondo-2); }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .barra { flex-direction: column; align-items: stretch; gap: 10px; }
+  .desplegable, .ordenar { display: none; }
+  .botonFiltrosMovil { display: inline-flex; align-items: center; justify-content: center; width: 100%; }
+  .categorias button { padding: 0 12px; }
+}
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; }
+  /* En celular el botón flotante va abajo al centro, más cómodo para el pulgar */
+  .lateral { top: auto; right: 50%; bottom: 18px; flex-direction: row; padding: 12px 22px; border-radius: 26px; transform: translate(50%, 140%); }
+  .lateral span { writing-mode: horizontal-tb; transform: none; }
+  .lateralVisible { transform: translate(50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .lateral, .panel, .capaFondo { transition: none; } }

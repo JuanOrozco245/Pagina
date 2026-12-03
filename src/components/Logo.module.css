@@ -1,0 +1,32 @@
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: currentColor;
+}
+.diamante { width: 34px; height: 30px; margin-bottom: 6px; }
+.texto {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 38px;
+  letter-spacing: 0.24em;
+  margin-right: -0.24em;
+}
+.subtexto {
+  font-family: var(--titulo);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.62em;
+  margin-right: -0.62em;
+  margin-top: 6px;
+}
+.grande .diamante { width: 40px; height: 35px; }
+.grande .texto { font-size: 44px; }
+.grande .subtexto { font-size: 14px; }
+
+@media (max-width: 900px) {
+  .normal .diamante { width: 24px; height: 21px; margin-bottom: 4px; }
+  .normal .texto { font-size: 26px; }
+  .normal .subtexto { font-size: 10px; margin-top: 4px; }
+}

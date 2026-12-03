@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "topos",
+    "nombre": "Topos",
+    "descripcion": "Pequeños, luminosos y para todos los días.",
+    "imagen": "/imagenes/categorias/topos.webp",
+    "proximamente": false
+  },
+  {
+    "slug": "pulseras",
+    "nombre": "Pulseras",
+    "descripcion": "Oro que acompaña cada movimiento.",
+    "imagen": "/imagenes/categorias/pulseras.webp",
+    "proximamente": true
+  },
+  {
+    "slug": "cadenas",
+    "nombre": "Cadenas",
+    "descripcion": "La base de todo buen conjunto.",
+    "imagen": "/imagenes/categorias/cadenas.webp",
+    "proximamente": true
+  }
+]
