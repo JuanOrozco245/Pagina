@@ -37,6 +37,9 @@ export default function Header() {
     return () => window.removeEventListener('keydown', alPresionar);
   }, [abierto]);
 
+  // El panel /admin tiene su propia barra.
+  if (ruta.startsWith('/admin')) return null;
+
   return (
     <>
       <header

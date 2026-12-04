@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PieCondicional from '@/components/PieCondicional';
 import { CarritoProvider } from '@/components/carrito/CarritoProvider';
-import { todosLosProductos } from '@/lib/datos';
+import { obtenerProductos } from '@/lib/datos';
 
 export const metadata = {
   title: { default: 'Zenit · Joyería', template: '%s · Zenit' },
@@ -14,11 +14,12 @@ export const viewport = {
   themeColor: '#f6ece6',
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const productos = await obtenerProductos();
   return (
     <html lang="es">
       <body>
-        <CarritoProvider productos={todosLosProductos()}>
+        <CarritoProvider productos={productos}>
           <Header />
           <main>{children}</main>
           <PieCondicional><Footer /></PieCondicional>

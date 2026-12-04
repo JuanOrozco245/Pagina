@@ -5,33 +5,30 @@ import ProductGrid from '@/components/ProductGrid';
 import BotonWhatsApp from '@/components/BotonWhatsApp';
 import BotonAgregar from '@/components/carrito/BotonAgregar';
 import {
-  todosLosProductos, buscarProducto, buscarCategoria, relacionados, formatoPrecio,
+  obtenerProductos, buscarCategoria, relacionados, formatoPrecio,
 } from '@/lib/datos';
 import styles from './producto.module.css';
 
-export function generateStaticParams() {
-  return todosLosProductos().map((p) => ({ slug: p.slug }));
-}
-
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const p = buscarProducto(slug);
+  const p = (await obtenerProductos()).find((x) => x.slug === slug);
   return p ? { title: p.nombre, description: p.descripcion } : {};
 }
 
 export default async function Producto({ params }) {
   const { slug } = await params;
-  const producto = buscarProducto(slug);
+  const lista = await obtenerProductos();
+  const producto = lista.find((x) => x.slug === slug);
   if (!producto) notFound();
   const cat = buscarCategoria(producto.categoria);
-  const otros = relacionados(producto, 4);
+  const otros = relacionados(producto, lista, 4);
 
   return (
     <>
       <section className={`contenedor ${styles.producto}`}>
         <div className={styles.galeria}>
           {producto.imagenes.map((src, i) => (
-            <div key={src} className={styles.imagen}>
+            <div key={`${src}-${i}`} className={styles.imagen}>
               <Image src={src} alt={producto.nombre} fill sizes="(max-width: 900px) 100vw, 55vw" priority={i === 0} />
             </div>
           ))}
@@ -46,7 +43,11 @@ export default async function Producto({ params }) {
           <p className={styles.precio}>{formatoPrecio(producto.precio)}</p>
           {producto.descripcion && <p className={styles.descripcion}>{producto.descripcion}</p>}
 
-          <BotonAgregar slug={producto.slug} />
+          {producto.agotado ? (
+            <p className={styles.agotado}>Agotado por ahora · escríbenos y te avisamos cuando vuelva</p>
+          ) : (
+            <BotonAgregar slug={producto.slug} />
+          )}
           <BotonWhatsApp claro mensaje={`Hola, me interesan los ${producto.nombre}. ¿Están disponibles?`} />
 
           <dl className={styles.detalles}>

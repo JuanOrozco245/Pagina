@@ -17,7 +17,11 @@ export default function ProductCard({ producto, prioridad = false }) {
             priority={prioridad}
           />
         </Link>
-        <AgregarRapido slug={producto.slug} nombre={producto.nombre} />
+        {producto.agotado ? (
+          <span className={styles.agotado}>Agotado</span>
+        ) : (
+          <AgregarRapido slug={producto.slug} nombre={producto.nombre} />
+        )}
       </div>
       <Link href={`/producto/${producto.slug}`} className={styles.info}>
         <h3>{producto.nombre}</h3>

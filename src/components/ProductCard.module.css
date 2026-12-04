@@ -30,3 +30,17 @@
   .material { font-size: 10px; letter-spacing: 0.14em; }
   .precio { font-size: 13px; }
 }
+
+.agotado {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  background: rgba(246, 236, 230, 0.94);
+  font-family: var(--titulo);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
