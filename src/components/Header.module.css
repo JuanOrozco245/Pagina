@@ -141,3 +141,29 @@
   .carrito svg { width: 26px; height: 26px; }
   .numero { min-width: 19px; height: 17px; line-height: 17px; font-size: 10px; }
 }
+
+/* Cuenta: "Ingresar" o el primer nombre en verde */
+.cuenta {
+  display: flex; align-items: center; gap: 8px; height: 30px; padding: 0; background: none; border: 0;
+  color: inherit; font-family: var(--titulo); font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer; transition: opacity 0.3s ease, transform 0.2s ease;
+}
+.cuenta:hover { transform: translateY(-1px); }
+.cuenta svg { width: 26px; height: 26px; }
+.cargando { opacity: 0; }
+.textoIngresar { border-bottom: 1px solid transparent; }
+.cuenta:hover .textoIngresar { border-bottom-color: currentColor; }
+.nombreUsuario {
+  display: inline-flex; align-items: center; gap: 7px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--verde); font-weight: 400; animation: aparecerNombre 0.5s ease;
+}
+.nombreUsuario::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 3px rgba(31, 158, 99, 0.16); flex: none; }
+.transparente .nombreUsuario { text-shadow: none; }
+@keyframes aparecerNombre { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.panelCuenta { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+@media (max-width: 900px) {
+  .textoIngresar { display: none; }
+  .cuenta { height: 21px; font-size: 13px; }
+  .cuenta svg { width: 24px; height: 24px; }
+  .nombreUsuario { max-width: 90px; }
+}

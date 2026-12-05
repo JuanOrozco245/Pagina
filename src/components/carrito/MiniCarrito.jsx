@@ -44,7 +44,7 @@ export default function MiniCarrito() {
         ) : (
           <>
             <ul className={styles.lista}>
-              {lineas.map(({ slug, cantidad, producto }) => (
+              {lineas.map(({ slug, cantidad, producto, maximo, agotado, excede }) => (
                 <li key={slug} className={ultimoAgregado?.slug === slug ? styles.nuevo : undefined}>
                   <Link href={`/producto/${slug}`} className={styles.miniatura} tabIndex={abierto ? 0 : -1}>
                     <Image src={producto.imagenes[0]} alt={producto.nombre} fill sizes="80px" />
@@ -52,8 +52,11 @@ export default function MiniCarrito() {
                   <div className={styles.detalle}>
                     <Link href={`/producto/${slug}`} className={styles.nombre} tabIndex={abierto ? 0 : -1}>{producto.nombre}</Link>
                     <span className={styles.precio}>{formatoPrecio(producto.precio)}</span>
+                    {agotado ? <span className={styles.alerta}>Se agotó · quítalo para continuar</span>
+                      : excede ? <span className={styles.alerta}>Solo {producto.stock === 1 ? 'queda 1 unidad' : `quedan ${producto.stock} unidades`}</span>
+                      : cantidad >= maximo && maximo > 0 && producto.stock != null && producto.stock <= 10 ? <span className={styles.nota2}>Llevas todas las unidades disponibles</span> : null}
                     <div className={styles.acciones}>
-                      <SelectorCantidad valor={cantidad} alCambiar={(n) => cambiarCantidad(slug, n)} pequeno />
+                      <SelectorCantidad valor={cantidad} alCambiar={(n) => cambiarCantidad(slug, n)} maximo={Math.max(1, maximo)} pequeno />
                       <button className={styles.quitar} onClick={() => quitar(slug)} tabIndex={abierto ? 0 : -1}>Quitar</button>
                     </div>
                   </div>
@@ -65,7 +68,7 @@ export default function MiniCarrito() {
                 <span>Subtotal</span>
                 <strong>{subtotal == null ? 'Por confirmar' : formatoPrecio(subtotal)}</strong>
               </div>
-              <Link href="/carrito" className="boton" tabIndex={abierto ? 0 : -1}>Ver carrito</Link>
+              <Link href="/carrito" className="boton" tabIndex={abierto ? 0 : -1}>Finalizar compra</Link>
               <button className="boton boton--claro" onClick={cerrar} tabIndex={abierto ? 0 : -1}>Seguir comprando</button>
             </footer>
           </>

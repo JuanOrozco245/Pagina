@@ -15,6 +15,7 @@ const VACIO = {
   publico: 'unisex',
   estilo_slug: '',
   precio: '',
+  costo: '',
   stock: 0,
   stock_minimo: 2,
   destacado: false,
@@ -71,14 +72,15 @@ export default function EditorProducto({ id }) {
     ]).then(([c, e]) => setOpciones({ categorias: c.data || [], estilos: e.data || [] }));
 
     if (!esNuevo) {
-      sb.from('productos').select('*, producto_imagenes(id, ruta, orden)').eq('id', id).maybeSingle().then(({ data, error }) => {
+      sb.from('productos').select('*, producto_imagenes(id, ruta, orden), producto_costos(costo)').eq('id', id).maybeSingle().then(({ data, error }) => {
         if (error || !data) { setMensaje({ tipo: 'error', texto: 'No se encontró este producto.' }); return; }
-        const { producto_imagenes: imgs, ...p } = data;
+        const { producto_imagenes: imgs, producto_costos: costos, ...p } = data;
         setForm({
           ...p,
           descripcion: p.descripcion || '',
           estilo_slug: p.estilo_slug || '',
           precio: p.precio ?? '',
+          costo: costos?.costo ?? '',
           caracteristicas: Array.isArray(p.caracteristicas) ? p.caracteristicas : [],
         });
         setFotos([...(imgs || [])].sort((a, b) => a.orden - b.orden));
@@ -199,6 +201,13 @@ export default function EditorProducto({ id }) {
       return;
     }
 
+    const costo = String(form.costo).trim() === '' ? null : Math.round(Number(String(form.costo).replace(/\D/g, '')));
+    if (costo !== null) {
+      await sb.from('producto_costos').upsert({ producto_id: data.id, costo, actualizado_en: new Date().toISOString() });
+    } else if (!esNuevo) {
+      await sb.from('producto_costos').delete().eq('producto_id', data.id);
+    }
+
     if (esNuevo) {
       try {
         if (pendientes.length) await subirFotos(data.id, slug, pendientes.map((p) => p.archivo), 0);
@@ -208,10 +217,10 @@ export default function EditorProducto({ id }) {
         alert('El producto se creó, pero ' + err.message.toLowerCase() + ' Puedes volver a intentarlo desde esta pantalla.');
         return;
       }
-      router.replace('/admin');
+      router.replace('/admin/productos');
       return;
     }
-    setForm((f) => ({ ...f, ...datos, descripcion: datos.descripcion || '', estilo_slug: datos.estilo_slug || '', precio: datos.precio ?? '' }));
+    setForm((f) => ({ ...f, ...datos, descripcion: datos.descripcion || '', estilo_slug: datos.estilo_slug || '', precio: datos.precio ?? '', costo: costo ?? '' }));
     setGuardando(false);
     setMensaje({ tipo: 'ok', texto: 'Cambios guardados. Ya se ven en la tienda.' });
   };
@@ -222,7 +231,7 @@ export default function EditorProducto({ id }) {
     const { error } = await sb.from('productos').delete().eq('id', form.id);
     if (error) { setMensaje({ tipo: 'error', texto: 'No se pudo borrar el producto.' }); return; }
     if (rutas.length) await sb.storage.from(CARPETA_FOTOS).remove(rutas);
-    router.replace('/admin');
+    router.replace('/admin/productos');
   };
 
   const todasLasFotos = [
@@ -234,7 +243,7 @@ export default function EditorProducto({ id }) {
     <form onSubmit={guardar} className={styles.editor}>
       <div className={styles.cabecera}>
         <div>
-          <Link href="/admin" className={styles.volver}>← Productos</Link>
+          <Link href="/admin/productos" className={styles.volver}>← Productos</Link>
           <h1 className={styles.titulo}>{esNuevo ? 'Nuevo producto' : form.nombre || 'Producto'}</h1>
         </div>
         {!esNuevo && form.visible && (
@@ -315,8 +324,12 @@ export default function EditorProducto({ id }) {
               </select>
             </label>
             <label className={styles.campo}>
-              <span>Precio (pesos, opcional)</span>
+              <span>Precio de venta (pesos)</span>
               <input inputMode="numeric" value={form.precio} onChange={(e) => cambiar('precio', e.target.value.replace(/[^\d]/g, ''))} placeholder="Por confirmar" />
+            </label>
+            <label className={styles.campo}>
+              <span>Costo (pesos · solo lo ve el equipo)</span>
+              <input inputMode="numeric" value={form.costo} onChange={(e) => cambiar('costo', e.target.value.replace(/[^\d]/g, ''))} placeholder="Lo que te cuesta a ti" />
             </label>
           </div>
         </section>
@@ -370,7 +383,7 @@ export default function EditorProducto({ id }) {
           <button className={styles.botonPrincipal} disabled={guardando || subiendo}>
             {guardando ? 'Guardando…' : esNuevo ? 'Crear producto' : 'Guardar cambios'}
           </button>
-          <Link href="/admin" className={styles.botonSecundario}>Cancelar</Link>
+          <Link href="/admin/productos" className={styles.botonSecundario}>Cancelar</Link>
           {!esNuevo && esAdmin && (
             <button type="button" className={styles.botonPeligro} onClick={borrar}>Borrar producto</button>
           )}

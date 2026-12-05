@@ -1,7 +1,7 @@
-import ListaProductos from '@/components/admin/ListaProductos';
+import Tablero from '@/components/admin/Tablero';
 
-export const metadata = { title: 'Productos · Panel' };
+export const metadata = { title: 'Inicio · Panel' };
 
 export default function Admin() {
-  return <ListaProductos />;
+  return <Tablero />;
 }

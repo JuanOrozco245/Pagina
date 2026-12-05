@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { useCarrito } from './carrito/CarritoProvider';
+import { useCuenta } from './cuenta/CuentaProvider';
 import sitio from '@/data/sitio.json';
 import styles from './Header.module.css';
 
@@ -19,6 +20,7 @@ export default function Header() {
   const [desplazado, setDesplazado] = useState(false);
   const ruta = usePathname();
   const { cantidadTotal, abrir, ultimoAgregado } = useCarrito();
+  const { usuario, nombre, abrirCuenta, listo } = useCuenta();
   const sobrePortada = ruta === '/' && !desplazado && !abierto;
 
   useEffect(() => setAbierto(false), [ruta]);
@@ -86,6 +88,24 @@ export default function Header() {
                 <span key={ultimoAgregado?.momento || 0} className={styles.numero}>{cantidadTotal > 99 ? '99+' : cantidadTotal}</span>
               )}
             </button>
+            <button
+              type="button"
+              onClick={() => abrirCuenta(usuario ? 'cuenta' : 'entrar')}
+              className={`${styles.cuenta} ${usuario ? styles.conSesion : ''} ${listo ? '' : styles.cargando}`}
+              aria-label={usuario ? `Mi cuenta, ${nombre}` : 'Ingresar'}
+            >
+              {usuario ? (
+                <span className={styles.nombreUsuario}>{nombre}</span>
+              ) : (
+                <>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                    <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+                  </svg>
+                  <span className={styles.textoIngresar}>Ingresar</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
       </header>
@@ -102,6 +122,9 @@ export default function Header() {
               <Link key={item.enlace} href={item.enlace} tabIndex={abierto ? 0 : -1}>{item.texto}</Link>
             ))}
             <Link href="/nosotros#contacto" tabIndex={abierto ? 0 : -1}>Contacto</Link>
+            <button type="button" className={styles.panelCuenta} onClick={() => { setAbierto(false); abrirCuenta(usuario ? 'cuenta' : 'entrar'); }} tabIndex={abierto ? 0 : -1}>
+              {usuario ? `Mi cuenta · ${nombre}` : 'Ingresar'}
+            </button>
           </nav>
         </div>
       </div>

@@ -5,3 +5,5 @@
 .pequeno { height: 34px; }
 .pequeno button { width: 32px; font-size: 16px; }
 .pequeno span { min-width: 24px; font-size: 14px; }
+
+.selector button:disabled { opacity: 0.35; cursor: default; }

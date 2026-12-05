@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { clienteNavegador, urlFoto } from '@/lib/supabase';
+import { pesos } from './utiles';
 import { useSesion } from './SesionAdmin';
 import styles from './admin.module.css';
 
@@ -25,12 +26,12 @@ export default function ListaProductos() {
   useEffect(() => {
     clienteNavegador()
       .from('productos')
-      .select('id, slug, nombre, categoria_slug, publico, stock, stock_minimo, visible, orden, producto_imagenes(ruta, orden)')
+      .select('id, slug, nombre, categoria_slug, publico, precio, stock, stock_minimo, visible, orden, producto_imagenes(ruta, orden), producto_costos(costo)')
       .order('orden')
       .order('nombre')
       .then(({ data, error: err }) => {
         if (err) setError('No se pudieron cargar los productos. Recarga la página.');
-        else setProductos(data);
+        else setProductos(data.map((p) => ({ ...p, costo: p.producto_costos?.costo ?? null })));
       });
   }, []);
 
@@ -53,6 +54,29 @@ export default function ListaProductos() {
     } else {
       setGuardando((g) => ({ ...g, [id]: 'listo' }));
       setTimeout(() => setGuardando((g) => ({ ...g, [id]: undefined })), 1500);
+    }
+  };
+
+  // Precio y costo se editan directo en la lista y se guardan al salir de la casilla
+  const guardarDinero = async (p, campo, texto) => {
+    const limpio = String(texto).replace(/\D/g, '');
+    const valor = limpio === '' ? null : Math.min(999999999, Number(limpio));
+    if (valor === p[campo]) return;
+    const anterior = p[campo];
+    setProductos((lista) => lista.map((x) => (x.id === p.id ? { ...x, [campo]: valor } : x)));
+    setGuardando((g) => ({ ...g, [p.id]: 'guardando' }));
+    const sb = clienteNavegador();
+    const { error: err } = campo === 'precio'
+      ? await sb.from('productos').update({ precio: valor }).eq('id', p.id)
+      : valor === null
+        ? await sb.from('producto_costos').delete().eq('producto_id', p.id)
+        : await sb.from('producto_costos').upsert({ producto_id: p.id, costo: valor, actualizado_en: new Date().toISOString() });
+    if (err) {
+      setProductos((lista) => lista.map((x) => (x.id === p.id ? { ...x, [campo]: anterior } : x)));
+      setGuardando((g) => ({ ...g, [p.id]: 'error' }));
+    } else {
+      setGuardando((g) => ({ ...g, [p.id]: 'listo' }));
+      setTimeout(() => setGuardando((g) => ({ ...g, [p.id]: undefined })), 1500);
     }
   };
 
@@ -95,7 +119,7 @@ export default function ListaProductos() {
           const est = estadoInventario(p);
           const g = guardando[p.id];
           return (
-            <li key={p.id} className={styles.fila}>
+            <li key={p.id} className={`${styles.fila} ${styles.filaProducto}`}>
               <Link href={`/admin/producto/${p.id}`} className={styles.miniatura}>
                 {foto ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -107,6 +131,27 @@ export default function ListaProductos() {
                 <span className={styles.suave}>
                   {p.categoria_slug} · {PUBLICOS[p.publico]}
                   {!p.visible && <em className={styles.oculto}>Oculto en la tienda</em>}
+                </span>
+              </div>
+              <div className={styles.dinero}>
+                <label className={styles.campoDinero}>
+                  <span>Precio</span>
+                  {puedeEditar ? (
+                    <input key={`p${p.precio}`} inputMode="numeric" defaultValue={p.precio ?? ''} placeholder="—"
+                      onFocus={(e) => e.target.select()} onBlur={(e) => guardarDinero(p, 'precio', e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} aria-label={`Precio de ${p.nombre}`} />
+                  ) : <strong>{p.precio != null ? pesos(p.precio) : '—'}</strong>}
+                </label>
+                <label className={styles.campoDinero}>
+                  <span>Costo</span>
+                  {puedeEditar ? (
+                    <input key={`c${p.costo}`} inputMode="numeric" defaultValue={p.costo ?? ''} placeholder="—"
+                      onFocus={(e) => e.target.select()} onBlur={(e) => guardarDinero(p, 'costo', e.target.value)}
+                      onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} aria-label={`Costo de ${p.nombre}`} />
+                  ) : <strong>{p.costo != null ? pesos(p.costo) : '—'}</strong>}
+                </label>
+                <span className={styles.margenMini}>
+                  {p.precio && p.costo != null ? `Margen ${Math.round(((p.precio - p.costo) / p.precio) * 100)}%` : p.precio ? 'Falta costo' : 'Sin precio'}
                 </span>
               </div>
               <div className={styles.stock}>

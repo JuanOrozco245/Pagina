@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import MiniCarrito from './MiniCarrito';
 
 // Carrito de compras: se guarda en el navegador del cliente (localStorage),
@@ -38,22 +38,37 @@ export function CarritoProvider({ productos, children }) {
   }, []);
 
   const porSlug = useMemo(() => Object.fromEntries(productos.map((p) => [p.slug, p])), [productos]);
+  const refProductos = useRef(porSlug);
+  refProductos.current = porSlug;
+
+  // Máximo que se puede llevar: las unidades disponibles en inventario (y nunca más de 10 por pedido)
+  const maximoDe = (slug) => {
+    const s = refProductos.current[slug]?.stock;
+    return typeof s === 'number' ? Math.max(0, Math.min(10, s)) : 10;
+  };
 
   const agregar = useCallback((slug, cantidad = 1, { abrir = true } = {}) => {
     setItems((actual) => {
       const existe = actual.find((i) => i.slug === slug);
-      if (existe) return actual.map((i) => (i.slug === slug ? { ...i, cantidad: Math.min(99, i.cantidad + cantidad) } : i));
-      return [...actual, { slug, cantidad }];
+      const max = maximoDe(slug);
+      if (max <= 0) return actual;
+      if (existe) return actual.map((i) => (i.slug === slug ? { ...i, cantidad: Math.min(max, i.cantidad + cantidad) } : i));
+      return [...actual, { slug, cantidad: Math.min(max, cantidad) }];
     });
     setUltimoAgregado({ slug, momento: Date.now() });
-    if (abrir) setAbierto(true);
+    // El carrito se abre solo la primera vez que se agrega algo; después basta el número verde.
+    if (abrir) {
+      let yaVisto = false;
+      try { yaVisto = sessionStorage.getItem('zenit-carrito-abierto') === '1'; sessionStorage.setItem('zenit-carrito-abierto', '1'); } catch {}
+      if (!yaVisto) setAbierto(true);
+    }
   }, []);
 
   const cambiarCantidad = useCallback((slug, cantidad) => {
     setItems((actual) =>
       cantidad <= 0
         ? actual.filter((i) => i.slug !== slug)
-        : actual.map((i) => (i.slug === slug ? { ...i, cantidad: Math.min(99, cantidad) } : i)),
+        : actual.map((i) => (i.slug === slug ? { ...i, cantidad: Math.min(Math.max(1, maximoDe(slug)), cantidad) } : i)),
     );
   }, []);
 
@@ -62,15 +77,20 @@ export function CarritoProvider({ productos, children }) {
 
   // Solo productos que siguen existiendo en el catálogo
   const lineas = useMemo(
-    () => items.filter((i) => porSlug[i.slug]).map((i) => ({ ...i, producto: porSlug[i.slug] })),
+    () => items.filter((i) => porSlug[i.slug]).map((i) => {
+      const producto = porSlug[i.slug];
+      const stock = typeof producto.stock === 'number' ? producto.stock : null;
+      return { ...i, producto, maximo: stock == null ? 10 : Math.min(10, stock), agotado: stock === 0, excede: stock != null && i.cantidad > stock };
+    }),
     [items, porSlug],
   );
   const cantidadTotal = lineas.reduce((s, l) => s + l.cantidad, 0);
   const preciosCompletos = lineas.length > 0 && lineas.every((l) => l.producto.precio != null);
   const subtotal = preciosCompletos ? lineas.reduce((s, l) => s + l.cantidad * l.producto.precio, 0) : null;
 
+  const hayProblemas = lineas.some((l) => l.agotado || l.excede);
   const valor = {
-    lineas, cantidadTotal, subtotal, cargado, ultimoAgregado,
+    lineas, cantidadTotal, subtotal, cargado, ultimoAgregado, hayProblemas,
     agregar, cambiarCantidad, quitar, vaciar,
     abierto, abrir: () => setAbierto(true), cerrar: () => setAbierto(false),
   };

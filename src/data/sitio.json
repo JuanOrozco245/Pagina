@@ -30,5 +30,6 @@
       "texto": "Acerca de Zenit",
       "enlace": "/nosotros"
     }
-  }
+  },
+  "loginGoogle": false
 }

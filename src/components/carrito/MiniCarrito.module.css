@@ -41,3 +41,6 @@
 .subtotal span { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-suave); }
 .subtotal strong { font-weight: 400; font-size: 17px; }
 .pie :global(.boton) { width: 100%; }
+
+.alerta { font-size: 12px; color: #a32d2d; }
+.nota2 { font-size: 12px; color: var(--texto-suave); }

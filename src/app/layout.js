@@ -1,6 +1,8 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import RedirigirRecuperacion from '@/components/RedirigirRecuperacion';
+import CuentaProvider from '@/components/cuenta/CuentaProvider';
 import PieCondicional from '@/components/PieCondicional';
 import { CarritoProvider } from '@/components/carrito/CarritoProvider';
 import { obtenerProductos } from '@/lib/datos';
@@ -19,11 +21,14 @@ export default async function RootLayout({ children }) {
   return (
     <html lang="es">
       <body>
-        <CarritoProvider productos={productos}>
-          <Header />
-          <main>{children}</main>
-          <PieCondicional><Footer /></PieCondicional>
-        </CarritoProvider>
+        <RedirigirRecuperacion />
+        <CuentaProvider>
+          <CarritoProvider productos={productos}>
+            <Header />
+            <main>{children}</main>
+            <PieCondicional><Footer /></PieCondicional>
+          </CarritoProvider>
+        </CuentaProvider>
       </body>
     </html>
   );
