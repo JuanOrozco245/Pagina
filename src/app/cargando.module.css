@@ -1,0 +1,45 @@
+.cargando {
+  min-height: 70svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: aparecer 0.5s ease 0.15s both;
+}
+
+/* El molde: la Z vacía (apenas un contorno) y encima el oro que sube */
+.molde { position: relative; width: 104px; aspect-ratio: 240 / 209; }
+.molde img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vacia { opacity: 0.16; filter: grayscale(1) brightness(0.7); }
+
+.metal {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+  animation: llenar 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+.llena {
+  filter: saturate(1.35) brightness(1.02) drop-shadow(0 0 6px rgba(201, 138, 82, 0.35));
+  animation: brillo 2.8s ease-in-out infinite;
+}
+
+/* Sube como metal fundido, se queda lleno un instante y se vacía suave para empezar de nuevo */
+@keyframes llenar {
+  0% { clip-path: inset(100% 0 0 0); opacity: 1; }
+  62% { clip-path: inset(0 0 0 0); opacity: 1; }
+  82% { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+/* Cuando termina de llenarse, el oro toma un brillo cálido */
+@keyframes brillo {
+  0%, 55% { filter: saturate(1.35) brightness(1.02) drop-shadow(0 0 4px rgba(201, 138, 82, 0.25)); }
+  70% { filter: saturate(1.5) brightness(1.18) drop-shadow(0 0 10px rgba(201, 138, 82, 0.55)); }
+  100% { filter: saturate(1.35) brightness(1.02) drop-shadow(0 0 4px rgba(201, 138, 82, 0.25)); }
+}
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .metal { animation: none; clip-path: none; }
+  .llena { animation: none; }
+}
