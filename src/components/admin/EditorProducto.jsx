@@ -19,6 +19,7 @@ const VACIO = {
   stock: 0,
   stock_minimo: 2,
   destacado: false,
+  etiqueta: '',
   visible: true,
   caracteristicas: [
     { nombre: 'Material', valor: 'Oro de 18 kilates' },
@@ -79,6 +80,7 @@ export default function EditorProducto({ id }) {
           ...p,
           descripcion: p.descripcion || '',
           estilo_slug: p.estilo_slug || '',
+          etiqueta: p.etiqueta || '',
           precio: p.precio ?? '',
           costo: costos?.costo ?? '',
           caracteristicas: Array.isArray(p.caracteristicas) ? p.caracteristicas : [],
@@ -179,6 +181,7 @@ export default function EditorProducto({ id }) {
       stock: Math.max(0, Math.round(Number(form.stock) || 0)),
       stock_minimo: Math.max(0, Math.round(Number(form.stock_minimo) || 0)),
       destacado: form.destacado,
+      etiqueta: form.etiqueta || null,
       visible: form.visible,
       caracteristicas: form.caracteristicas
         .map((c) => ({ nombre: c.nombre.trim(), valor: c.valor.trim() }))
@@ -220,7 +223,7 @@ export default function EditorProducto({ id }) {
       router.replace('/admin/productos');
       return;
     }
-    setForm((f) => ({ ...f, ...datos, descripcion: datos.descripcion || '', estilo_slug: datos.estilo_slug || '', precio: datos.precio ?? '', costo: costo ?? '' }));
+    setForm((f) => ({ ...f, ...datos, descripcion: datos.descripcion || '', estilo_slug: datos.estilo_slug || '', etiqueta: datos.etiqueta || '', precio: datos.precio ?? '', costo: costo ?? '' }));
     setGuardando(false);
     setMensaje({ tipo: 'ok', texto: 'Cambios guardados. Ya se ven en la tienda.' });
   };
@@ -368,6 +371,16 @@ export default function EditorProducto({ id }) {
           <label className={styles.casilla}>
             <input type="checkbox" checked={form.visible} onChange={(e) => cambiar('visible', e.target.checked)} />
             <span>Mostrar en la tienda <small>Si lo desmarcas, el producto se oculta sin borrarlo.</small></span>
+          </label>
+          <label className={styles.campo}>
+            <span>Etiqueta en el catálogo</span>
+            <select value={form.etiqueta} onChange={(e) => cambiar('etiqueta', e.target.value)}>
+              <option value="">Ninguna (o &quot;Últimas unidades&quot; automática si quedan 1 o 2)</option>
+              <option value="nuevo">Nuevo</option>
+              <option value="mas_vendido">Más vendido</option>
+              <option value="edicion_limitada">Edición limitada</option>
+              <option value="favorito">Favorito</option>
+            </select>
           </label>
           <label className={styles.casilla}>
             <input type="checkbox" checked={form.destacado} onChange={(e) => cambiar('destacado', e.target.checked)} />

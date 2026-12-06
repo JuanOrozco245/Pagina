@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
+import FranjaConfianza from '@/components/FranjaConfianza';
 import styles from './Catalogo.module.css';
 
 const PUBLICOS = [
@@ -101,9 +102,10 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
   const nombrePublico = publico === 'ella' ? 'Para ella' : publico === 'el' ? 'Para él' : null;
   const nombreCategoria = nombrePublico
     ? (nombreCat ? `${nombrePublico} · ${nombreCat}` : nombrePublico)
-    : (nombreCat || 'Todos los productos');
+    : (nombreCat || 'Joyería');
 
-  const listaCategorias = [{ slug: 'todos', nombre: 'Todos' }, ...categorias];
+  // Solo se muestran las categorías que tienen joyas (nada de "Pulseras 0")
+  const listaCategorias = [{ slug: 'todos', nombre: 'Todas' }, ...categorias.filter((c) => productos.some((p) => p.categoria === c.slug) || c.slug === categoria)];
 
   return (
     <section className={styles.catalogo}>
@@ -113,26 +115,29 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
           <nav className={styles.migas} aria-label="Ruta">
             <Link href="/">Inicio</Link> <span>/</span> Catálogo
           </nav>
-          <h1>{nombreCategoria} <span>· {resultado.length} {resultado.length === 1 ? 'pieza' : 'piezas'}</span></h1>
-        </div>
-
-        {/* Para quién: Todo · Ella · Él */}
-        <div className={styles.publicos} role="tablist" aria-label="Para quién">
-          {PUBLICOS.map((o) => (
-            <button
-              key={o.valor}
-              role="tab"
-              aria-selected={publico === o.valor}
-              className={publico === o.valor ? styles.publicoActivo : undefined}
-              onClick={() => elegirPublico(o.valor)}
-            >
-              {o.nombre} <small>{conteoPublico(o.valor)}</small>
-            </button>
-          ))}
+          <div className={styles.tituloBanda}>
+            <h1>{nombreCategoria} <span>· {resultado.length} {resultado.length === 1 ? 'pieza' : 'piezas'}</span></h1>
+            <p className={styles.frase}>Oro de 18 kilates para acompañar tus momentos</p>
+          </div>
         </div>
 
         {/* Barra de filtros */}
         <div ref={barra} className={styles.barra}>
+          <div className={styles.filtrosIzq}>
+          <div className={styles.publicos} role="tablist" aria-label="Para quién">
+            {PUBLICOS.map((o) => (
+              <button
+                key={o.valor}
+                role="tab"
+                aria-selected={publico === o.valor}
+                className={publico === o.valor ? styles.publicoActivo : undefined}
+                onClick={() => elegirPublico(o.valor)}
+              >
+                {o.nombre}
+              </button>
+            ))}
+          </div>
+          <span className={styles.separador} aria-hidden="true" />
           <div className={styles.categorias} role="group" aria-label="Categorías">
             {listaCategorias.map((c) => (
               <button
@@ -141,9 +146,10 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
                 className={categoria === c.slug ? styles.activa : undefined}
                 onClick={() => { setCategoria(c.slug); setEstilosActivos([]); }}
               >
-                {c.nombre} <small>{conteoCategoria(c.slug)}</small>
+                {c.nombre}
               </button>
             ))}
+          </div>
           </div>
 
           <div className={styles.controles}>
@@ -194,7 +200,7 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
         {/* Productos */}
         {resultado.length > 0 ? (
           <div className={styles.grid}>
-            {resultado.map((p, i) => <ProductCard key={p.slug} producto={p} prioridad={i < 4} />)}
+            {resultado.map((p, i) => <ProductCard key={p.slug} producto={p} prioridad={i < 3} />)}
           </div>
         ) : (
           <div className={styles.vacio}>
@@ -203,6 +209,8 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
             <button className="boton boton--claro" onClick={limpiar}>Ver todos los productos</button>
           </div>
         )}
+
+        <FranjaConfianza />
       </div>
 
       {/* Botón lateral: aparece cuando la barra sale de la pantalla */}

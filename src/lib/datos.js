@@ -22,6 +22,7 @@ function desdeBaseDeDatos(p) {
     precio: p.precio,
     caracteristicas: p.caracteristicas || [],
     destacado: p.destacado,
+    etiqueta: p.etiqueta,
     stock: p.stock,
     agotado: p.stock <= 0,
     imagenes: fotos.length ? fotos : [SIN_FOTO],
@@ -36,7 +37,7 @@ export const obtenerProductos = cache(async () => {
     await connection();
     const { data, error } = await clienteServidor()
       .from('productos')
-      .select('slug, nombre, descripcion, categoria_slug, publico, estilo_slug, precio, caracteristicas, destacado, stock, orden, producto_imagenes(ruta, orden)')
+      .select('slug, nombre, descripcion, categoria_slug, publico, estilo_slug, precio, caracteristicas, destacado, etiqueta, stock, orden, producto_imagenes(ruta, orden)')
       .eq('visible', true)
       .order('orden')
       .order('nombre');
