@@ -44,3 +44,22 @@
   color: var(--texto-suave);
   pointer-events: none;
 }
+
+/* ===== Boutique (dirección A) ===== */
+.imagen { background: #f8f3ef; }
+.principal, .segunda { transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) !important; }
+.segunda { opacity: 0; }
+.conSegunda:hover .segunda { opacity: 1; }
+.conSegunda:hover .principal { opacity: 0; }
+.etiqueta {
+  position: absolute; top: 12px; left: 12px; z-index: 2; pointer-events: none;
+  padding: 5px 10px; background: rgba(255, 255, 255, 0.92);
+  font-family: var(--titulo); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--texto);
+}
+.info { padding-top: 14px; }
+.info h3 { font-size: 15px; letter-spacing: 0.06em; }
+.precio { margin-top: 6px; font-size: 15px; color: var(--texto); font-weight: 500; letter-spacing: 0.02em; }
+@media (max-width: 600px) {
+  .etiqueta { top: 8px; left: 8px; font-size: 9.5px; padding: 4px 7px; }
+  .precio { font-size: 14px; }
+}

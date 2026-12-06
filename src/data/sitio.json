@@ -31,5 +31,27 @@
       "enlace": "/nosotros"
     }
   },
-  "loginGoogle": false
+  "loginGoogle": false,
+  "confianza": [
+    {
+      "icono": "oro",
+      "titulo": "Oro de 18 kilates",
+      "texto": "En todas nuestras piezas"
+    },
+    {
+      "icono": "precio",
+      "titulo": "Precios justos",
+      "texto": "Y negociables, sin sorpresas"
+    },
+    {
+      "icono": "chat",
+      "titulo": "Asesoría personal",
+      "texto": "Te atendemos por WhatsApp"
+    },
+    {
+      "icono": "escudo",
+      "titulo": "Compra segura",
+      "texto": "Tus datos siempre protegidos"
+    }
+  ]
 }
