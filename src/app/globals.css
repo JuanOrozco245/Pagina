@@ -42,7 +42,8 @@ html { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
-  background: var(--fondo);
+  /* Fondo de la página un tono más oscuro que el encabezado */
+  background: #f1e3da;
   color: var(--texto);
   font-family: var(--sans);
   font-weight: 300;

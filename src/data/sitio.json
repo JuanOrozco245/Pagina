@@ -53,5 +53,17 @@
       "titulo": "Compra segura",
       "texto": "Tus datos siempre protegidos"
     }
-  ]
+  ],
+  "fichaProducto": {
+    "cuidado": [
+      "Guárdala sola, en su estuche o en una bolsita suave, para que no se raye con otras joyas.",
+      "Quítatela para bañarte, nadar en piscina o mar, hacer ejercicio o limpiar con químicos.",
+      "Ponte perfumes, cremas y maquillaje antes de la joya, no después.",
+      "Para limpiarla usa agua tibia con un poco de jabón suave y sécala con un paño que no suelte pelusa."
+    ],
+    "envios": [
+      "Después de tu compra te escribimos por WhatsApp para coordinar el envío o la entrega.",
+      "Si tienes una fecha especial, cuéntanos y te ayudamos a que llegue a tiempo."
+    ]
+  }
 }

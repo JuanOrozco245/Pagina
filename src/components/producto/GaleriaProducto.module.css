@@ -1,0 +1,50 @@
+.galeria { display: flex; flex-direction: column; gap: 10px; }
+
+.principal {
+  position: relative; aspect-ratio: 4 / 5; background: var(--fondo-2); overflow: hidden;
+  cursor: zoom-in; touch-action: pan-y;
+}
+.principal img { object-fit: cover; transition: opacity 0.35s ease, transform 0.25s ease; }
+.visible { opacity: 1; }
+.oculta { opacity: 0; pointer-events: none; }
+.conZoom { cursor: zoom-out; }
+.conZoom .visible { transform: scale(1.8); }
+.original { z-index: 1; transform: scale(1.8); }
+.conZoom .flecha, .conZoom .etiqueta, .conZoom .puntos { opacity: 0; pointer-events: none; }
+
+.etiqueta {
+  position: absolute; top: 14px; left: 14px; z-index: 2; pointer-events: none;
+  background: var(--fondo); color: var(--texto); padding: 5px 12px;
+  font-family: var(--titulo); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.flecha {
+  position: absolute; top: 50%; z-index: 2; transform: translateY(-50%);
+  width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: rgba(246, 236, 230, 0.85); color: var(--texto);
+  font-size: 26px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity var(--transicion);
+}
+.principal:hover .flecha { opacity: 1; }
+.izq { left: 12px; }
+.der { right: 12px; }
+
+.puntos { display: none; }
+
+.miniaturas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.miniatura {
+  position: relative; aspect-ratio: 1; padding: 0; border: 1px solid transparent;
+  background: var(--fondo-2); cursor: pointer; overflow: hidden; opacity: 0.7;
+  transition: opacity var(--transicion), border-color var(--transicion);
+}
+.miniatura img { object-fit: cover; }
+.miniatura:hover { opacity: 1; }
+.activa { border-color: var(--oro); opacity: 1; }
+
+@media (max-width: 900px) {
+  .flecha, .miniaturas { display: none; }
+  .puntos {
+    display: flex; gap: 6px; position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 2;
+  }
+  .puntos span { width: 7px; height: 7px; border-radius: 50%; background: rgba(74, 52, 40, 0.25); }
+  .puntos .puntoActivo { background: var(--texto); }
+}

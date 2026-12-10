@@ -1,0 +1,28 @@
+.tarjeta, .texto { border: 0; cursor: pointer; color: var(--texto); background: none; padding: 0; }
+.tarjeta svg, .texto svg { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; transition: fill 0.2s ease, color 0.2s ease; }
+
+.tarjeta {
+  position: absolute; top: 10px; right: 10px; z-index: 3;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 8px rgba(74, 52, 40, 0.12);
+  transition: transform 0.2s ease;
+}
+.tarjeta:hover { transform: scale(1.08); }
+.tarjeta svg { width: 19px; height: 19px; }
+
+.texto { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.texto svg { width: 20px; height: 20px; }
+.texto:hover span { text-decoration: underline; }
+
+.activo { color: #b8452f; }
+.activo svg { fill: currentColor; }
+
+.latido { animation: latir 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes latir { 0% { transform: scale(0.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+
+@media (max-width: 600px) {
+  .tarjeta { top: 7px; right: 7px; width: 32px; height: 32px; }
+  .tarjeta svg { width: 17px; height: 17px; }
+}

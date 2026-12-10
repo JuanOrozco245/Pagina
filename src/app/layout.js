@@ -4,6 +4,9 @@ import Footer from '@/components/Footer';
 import RedirigirRecuperacion from '@/components/RedirigirRecuperacion';
 import CuentaProvider from '@/components/cuenta/CuentaProvider';
 import PieCondicional from '@/components/PieCondicional';
+import WhatsAppFlotante from '@/components/WhatsAppFlotante';
+import { FavoritosProvider } from '@/components/favoritos/FavoritosProvider';
+import { VistaRapidaProvider } from '@/components/vistaRapida/VistaRapidaProvider';
 import { CarritoProvider } from '@/components/carrito/CarritoProvider';
 import { obtenerProductos } from '@/lib/datos';
 
@@ -24,9 +27,14 @@ export default async function RootLayout({ children }) {
         <RedirigirRecuperacion />
         <CuentaProvider>
           <CarritoProvider productos={productos}>
-            <Header />
-            <main>{children}</main>
-            <PieCondicional><Footer /></PieCondicional>
+            <FavoritosProvider>
+              <VistaRapidaProvider>
+                <Header />
+                <main>{children}</main>
+                <PieCondicional><Footer /></PieCondicional>
+                <WhatsAppFlotante />
+              </VistaRapidaProvider>
+            </FavoritosProvider>
           </CarritoProvider>
         </CuentaProvider>
       </body>

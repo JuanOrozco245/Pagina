@@ -167,3 +167,32 @@
   .cuenta svg { width: 24px; height: 24px; }
   .nombreUsuario { max-width: 90px; }
 }
+
+/* Encabezado un poco más claro que la página, para que se note la separación */
+.solido { background: rgba(252, 247, 243, 0.95); border-bottom: 0; }
+
+/* Línea dorada fina bajo el encabezado: nace en el centro y se abre suave hacia los lados, una vez por página */
+.lineaOro {
+  position: absolute; left: 5%; right: 5%; bottom: -1.5px; height: 3px; pointer-events: none;
+  /* Oro metálico: tonos oscuros y claros alternados, como el reflejo de una pieza de oro */
+  background: linear-gradient(90deg,
+    #9c7418 0%, #c9a227 14%, #f1d77a 30%, #b8901f 44%, #ffe9a6 50%, #b8901f 56%, #f1d77a 70%, #c9a227 86%, #9c7418 100%);
+  /* Gruesa en el centro y terminando en punta fina a cada lado */
+  clip-path: polygon(0 50%, 15% 25%, 50% 0, 85% 25%, 100% 50%, 85% 75%, 50% 100%, 15% 75%);
+  transform-origin: center;
+  animation: abrirLinea 2.2s cubic-bezier(0.25, 0.8, 0.25, 1) both;
+}
+@keyframes abrirLinea {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lineaOro { animation: none; }
+}
+
+/* Corazón de favoritos junto al carrito */
+.favoritos svg { width: 27px; height: 27px; margin-top: 2px; }
+.numeroFavoritos { background: #b8452f; box-shadow: 0 2px 8px rgba(184, 69, 47, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.9); }
+@media (max-width: 900px) {
+  .favoritos svg { width: 24px; height: 24px; }
+}

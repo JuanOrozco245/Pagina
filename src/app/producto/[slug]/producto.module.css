@@ -6,20 +6,17 @@
   padding-bottom: clamp(56px, 7vw, 104px);
   align-items: start;
 }
-.galeria { display: grid; gap: 12px; }
-.imagen { position: relative; aspect-ratio: 4 / 5; background: var(--fondo-2); overflow: hidden; }
-.imagen img { object-fit: cover; }
 
 .info { position: sticky; top: 110px; padding-top: 12px; }
 .migas { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-suave); }
 .migas span { margin: 0 8px; color: var(--oro); }
 .migas a:hover { color: var(--acento); }
 .info h1 { font-family: var(--titulo); font-weight: 300; text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(34px, 3.6vw, 52px); margin: 18px 0 14px; }
-.precio { font-size: 20px; margin: 0 0 22px; }
-.descripcion { color: var(--texto-suave); margin: 0 0 32px; max-width: 42ch; }
+.precio { font-size: 22px; font-weight: 400; margin: 0 0 10px; }
+.descripcion { color: var(--texto-suave); margin: 12px 0 28px; max-width: 42ch; }
 .info :global(.boton) { width: 100%; }
 
-.detalles { margin: 40px 0 0; border-top: 1px solid var(--linea); }
+.detalles { margin: 0; }
 .detalles div {
   display: flex;
   justify-content: space-between;
@@ -34,7 +31,7 @@
 
 @media (max-width: 900px) {
   .producto { grid-template-columns: 1fr; }
-  .galeria { margin: 0 calc(var(--margen) * -1); }
+  .producto > :first-child { margin: 0 calc(var(--margen) * -1); }
   .info { position: static; }
 }
 
@@ -48,3 +45,37 @@
   text-transform: uppercase;
   color: var(--texto-suave);
 }
+
+/* Aviso de pocas unidades */
+.aviso { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--acento); font-weight: 400; }
+.aviso span { width: 7px; height: 7px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 0 4px rgba(201, 138, 82, 0.2); }
+
+/* Pestañas plegables: detalles, cuidado, envíos */
+.plegables { margin-top: 28px; border-top: 1px solid var(--linea); }
+.plegables details { border-bottom: 1px solid var(--linea); }
+.plegables summary {
+  list-style: none; cursor: pointer; padding: 16px 0;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--titulo); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto);
+}
+.plegables summary::-webkit-details-marker { display: none; }
+.plegables summary::after { content: '+'; font-family: var(--sans); font-size: 20px; color: var(--oro); transition: transform var(--transicion); }
+.plegables details[open] summary::after { transform: rotate(45deg); }
+.plegables ul { margin: 0 0 18px; padding-left: 18px; color: var(--texto-suave); font-size: 15px; }
+.plegables li { margin-bottom: 6px; }
+.plegables li::marker { color: var(--oro); }
+.plegables .detalles div:last-child { border-bottom: 0; }
+
+/* Más contraste en la columna derecha: letras más oscuras y un poco más grandes */
+.migas { font-size: 13px; color: var(--texto); }
+.migas a { color: var(--texto-suave); }
+.migas a:hover { color: var(--texto); }
+.precio { font-size: 26px; font-weight: 500; color: var(--texto); }
+.aviso { font-size: 15px; font-weight: 500; color: #9a4f1c; }
+.descripcion { color: var(--texto); font-size: 16px; }
+.plegables summary { font-size: 14px; font-weight: 500; color: var(--texto); }
+.detalles dt { font-size: 13px; font-weight: 500; color: var(--texto-suave); }
+.detalles dd { color: var(--texto); font-weight: 400; }
+.plegables ul { color: var(--texto); }
+
+.guardar { margin-top: 14px; }

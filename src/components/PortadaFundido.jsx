@@ -28,6 +28,8 @@ export default function PortadaFundido({ imagenes, segundos = 7 }) {
             '--xm': `${img.posicionMovil ?? img.posicion ?? 50}%`,
           }}
         >
+          {/* En celular: copia difuminada de la misma foto que llena la pantalla detrás de la foto alejada */}
+          <img src={img.src} alt="" className={styles.fondoMovil} fetchPriority="low" />
           {/* La escena toma la proporción de cada imagen (ancho ÷ alto) */}
           <div className={styles.escena}>
             <img src={img.src} alt="" className={styles.imagen} fetchPriority={i === 0 ? 'high' : 'low'} />

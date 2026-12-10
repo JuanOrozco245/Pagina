@@ -1,0 +1,20 @@
+.boton {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; border: 0; cursor: pointer;
+  background: rgba(246, 236, 230, 0.94); color: var(--texto);
+  font-family: var(--titulo); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+/* Cuando también está "Añadir", cada botón ocupa media barra */
+.mitad { right: calc(50% + 3px); }
+.boton svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+:global(.tarjeta-producto):hover .boton, .boton:focus-visible { opacity: 1; transform: none; }
+.boton:hover { background: var(--texto); color: var(--sobre-texto); }
+
+/* Pantallas táctiles: ojito redondo siempre visible, abajo a la izquierda */
+@media (hover: none) {
+  .boton, .mitad { right: auto; left: 8px; bottom: 8px; width: 40px; height: 40px; border-radius: 50%; opacity: 1; transform: none; }
+  .boton span { display: none; }
+}

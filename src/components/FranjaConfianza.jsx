@@ -11,11 +11,11 @@ const ICONOS = {
   envio: <><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.6" /><circle cx="17" cy="17.5" r="1.6" /></>,
 };
 
-export default function FranjaConfianza() {
+export default function FranjaConfianza({ compacta = false }) {
   const items = sitio.confianza || [];
   if (!items.length) return null;
   return (
-    <ul className={styles.franja}>
+    <ul className={compacta ? styles.compacta : styles.franja}>
       {items.map((it) => (
         <li key={it.titulo}>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">

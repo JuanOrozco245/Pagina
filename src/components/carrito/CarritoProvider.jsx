@@ -90,7 +90,7 @@ export function CarritoProvider({ productos, children }) {
 
   const hayProblemas = lineas.some((l) => l.agotado || l.excede);
   const valor = {
-    lineas, cantidadTotal, subtotal, cargado, ultimoAgregado, hayProblemas,
+    porSlug, lineas, cantidadTotal, subtotal, cargado, ultimoAgregado, hayProblemas,
     agregar, cambiarCantidad, quitar, vaciar,
     abierto, abrir: () => setAbierto(true), cerrar: () => setAbierto(false),
   };

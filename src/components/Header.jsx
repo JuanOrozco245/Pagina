@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { useCarrito } from './carrito/CarritoProvider';
+import { useFavoritos } from './favoritos/FavoritosProvider';
 import { useCuenta } from './cuenta/CuentaProvider';
 import sitio from '@/data/sitio.json';
 import styles from './Header.module.css';
@@ -20,6 +21,7 @@ export default function Header() {
   const [desplazado, setDesplazado] = useState(false);
   const ruta = usePathname();
   const { cantidadTotal, abrir, ultimoAgregado } = useCarrito();
+  const { cantidad: cantidadFavoritos } = useFavoritos();
   const { usuario, nombre, abrirCuenta, listo } = useCuenta();
   const sobrePortada = ruta === '/' && !desplazado && !abierto;
 
@@ -49,6 +51,8 @@ export default function Header() {
           sobrePortada && sitio.portada.tema === 'claro' ? styles.sobreClaro : ''
         }`}
       >
+        {/* Línea dorada fina: se abre despacio desde el centro cada vez que entras a una página */}
+        {!sobrePortada && <span key={ruta} className={styles.lineaOro} aria-hidden="true" />}
         <div className={styles.fila}>
           <button
             className={styles.hamburguesa}
@@ -74,6 +78,18 @@ export default function Header() {
 
           <div className={styles.acciones}>
             <Link href="/nosotros#contacto" className={styles.textoAccion}>Contacto</Link>
+            <Link
+              href="/favoritos"
+              className={`${styles.carrito} ${styles.favoritos}`}
+              aria-label={`Mis favoritos, ${cantidadFavoritos} ${cantidadFavoritos === 1 ? 'joya' : 'joyas'}`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.5 3.1 4.4 6.4-1.6 4.8-9.2 9.4-9.2 9.4z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+              </svg>
+              {cantidadFavoritos > 0 && (
+                <span key={cantidadFavoritos} className={`${styles.numero} ${styles.numeroFavoritos}`}>{cantidadFavoritos > 99 ? '99+' : cantidadFavoritos}</span>
+              )}
+            </Link>
             <button
               type="button"
               onClick={abrir}

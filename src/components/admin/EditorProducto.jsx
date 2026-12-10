@@ -34,16 +34,18 @@ export function aSlug(texto) {
     .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
-// Achica la foto en el navegador antes de subirla (máx. 1600 px, formato WebP): carga rápido y no llena el espacio.
+// Prepara la foto en el navegador antes de subirla (máx. 2400 px, WebP de alta calidad): nítida y sin llenar el espacio.
 async function prepararFoto(archivo) {
   try {
     const bmp = await createImageBitmap(archivo);
-    const escala = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const escala = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
     const lienzo = document.createElement('canvas');
     lienzo.width = Math.round(bmp.width * escala);
     lienzo.height = Math.round(bmp.height * escala);
-    lienzo.getContext('2d').drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
-    const blob = await new Promise((ok) => lienzo.toBlob(ok, 'image/webp', 0.86));
+    const ctx = lienzo.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bmp, 0, 0, lienzo.width, lienzo.height);
+    const blob = await new Promise((ok) => lienzo.toBlob(ok, 'image/webp', 0.95));
     if (blob) return { blob, tipo: 'image/webp', ext: 'webp' };
   } catch {}
   const ext = (archivo.name.split('.').pop() || 'jpg').toLowerCase();

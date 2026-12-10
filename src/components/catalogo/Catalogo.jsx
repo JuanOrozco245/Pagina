@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import FranjaConfianza from '@/components/FranjaConfianza';
+import FiltroPrecio from './FiltroPrecio';
+import { formatoPrecio } from '@/lib/formato';
 import styles from './Catalogo.module.css';
 
 const PUBLICOS = [
@@ -31,8 +33,18 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
   const [barraVisible, setBarraVisible] = useState(true);
   const [panelAbierto, setPanelAbierto] = useState(false);
   const [menuEstilo, setMenuEstilo] = useState(false);
+  const [precio, setPrecio] = useState(inicial.precio || null); // { desde, hasta } o null
+  const [menuPrecio, setMenuPrecio] = useState(false);
   const barra = useRef(null);
   const menuRef = useRef(null);
+  const menuPrecioRef = useRef(null);
+
+  // Precio más bajo y más alto del catálogo (redondeados a $10.000) para la barra de precio
+  const limites = useMemo(() => {
+    const ps = productos.map((p) => p.precio).filter((v) => typeof v === 'number');
+    if (!ps.length) return null;
+    return { min: Math.floor(Math.min(...ps) / 10000) * 10000, max: Math.ceil(Math.max(...ps) / 10000) * 10000 };
+  }, [productos]);
 
   // ¿La barra de filtros sigue en pantalla? Si no, aparece el botón lateral.
   useEffect(() => {
@@ -50,9 +62,17 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
     if (categoria !== 'todos') p.set('categoria', categoria);
     if (estilosActivos.length) p.set('estilo', estilosActivos.join(','));
     if (orden !== 'destacados') p.set('orden', orden);
+    if (precio) p.set('precio', `${precio.desde}-${precio.hasta}`);
     const q = p.toString();
     window.history.replaceState(null, '', q ? `?${q}` : window.location.pathname);
-  }, [publico, categoria, estilosActivos, orden]);
+  }, [publico, categoria, estilosActivos, orden, precio]);
+
+  useEffect(() => {
+    if (!menuPrecio) return;
+    const fuera = (e) => menuPrecioRef.current && !menuPrecioRef.current.contains(e.target) && setMenuPrecio(false);
+    document.addEventListener('mousedown', fuera);
+    return () => document.removeEventListener('mousedown', fuera);
+  }, [menuPrecio]);
 
   useEffect(() => {
     if (!menuEstilo) return;
@@ -78,25 +98,33 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
     [enPublico, categoria],
   );
 
+  const enEstilo = useMemo(
+    () => (estilosActivos.length ? enCategoria.filter((p) => estilosActivos.includes(p.estilo)) : enCategoria),
+    [enCategoria, estilosActivos],
+  );
+  const dentro = (p, d, h) => typeof p.precio === 'number' && (d == null || p.precio >= d) && (h == null || p.precio <= h);
+  const contarPrecio = (d, h) => enEstilo.filter((p) => dentro(p, d, h)).length;
+
   const resultado = useMemo(() => {
-    let lista = estilosActivos.length ? enCategoria.filter((p) => estilosActivos.includes(p.estilo)) : enCategoria;
+    let lista = precio ? enEstilo.filter((p) => dentro(p, precio.desde, precio.hasta)) : enEstilo;
     lista = [...lista];
-    const precio = (p, alto) => (p.precio == null ? (alto ? -1 : Infinity) : p.precio);
+    const valorPrecio = (p, alto) => (p.precio == null ? (alto ? -1 : Infinity) : p.precio);
     if (orden === 'nombre-asc') lista.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
     if (orden === 'nombre-desc') lista.sort((a, b) => b.nombre.localeCompare(a.nombre, 'es'));
-    if (orden === 'precio-asc') lista.sort((a, b) => precio(a, false) - precio(b, false));
-    if (orden === 'precio-desc') lista.sort((a, b) => precio(b, true) - precio(a, true));
+    if (orden === 'precio-asc') lista.sort((a, b) => valorPrecio(a, false) - valorPrecio(b, false));
+    if (orden === 'precio-desc') lista.sort((a, b) => valorPrecio(b, true) - valorPrecio(a, true));
     if (orden === 'destacados') lista.sort((a, b) => Number(!!b.destacado) - Number(!!a.destacado));
     return lista;
-  }, [enCategoria, estilosActivos, orden]);
+  }, [enEstilo, precio, orden]);
 
   const conteoEstilo = (slug) => enCategoria.filter((p) => p.estilo === slug).length;
   const conteoCategoria = (slug) => (slug === 'todos' ? enPublico.length : enPublico.filter((p) => p.categoria === slug).length);
   const conteoPublico = (v) => (v === 'todos' ? productos.length : productos.filter((p) => p.publico === v || p.publico === 'unisex').length);
-  const filtrosActivos = (publico !== 'todos' ? 1 : 0) + (categoria !== 'todos' ? 1 : 0) + estilosActivos.length;
+  const filtrosActivos = (publico !== 'todos' ? 1 : 0) + (categoria !== 'todos' ? 1 : 0) + estilosActivos.length + (precio ? 1 : 0);
+  const textoPrecio = precio ? (precio.desde === precio.hasta ? formatoPrecio(precio.desde) : `${formatoPrecio(precio.desde)} – ${formatoPrecio(precio.hasta)}`) : null;
   const alternarEstilo = (slug) =>
     setEstilosActivos((a) => (a.includes(slug) ? a.filter((s) => s !== slug) : [...a, slug]));
-  const limpiar = () => { setPublico('todos'); setCategoria('todos'); setEstilosActivos([]); setOrden('destacados'); };
+  const limpiar = () => { setPublico('todos'); setCategoria('todos'); setEstilosActivos([]); setOrden('destacados'); setPrecio(null); };
   const elegirPublico = (v) => { setPublico(v); setEstilosActivos([]); };
   const nombreCat = categorias.find((c) => c.slug === categoria)?.nombre;
   const nombrePublico = publico === 'ella' ? 'Para ella' : publico === 'el' ? 'Para él' : null;
@@ -153,6 +181,18 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
           </div>
 
           <div className={styles.controles}>
+            {limites && (
+              <div className={styles.desplegable} ref={menuPrecioRef}>
+                <button className={`${styles.disparador} ${precio ? styles.disparadorActivo : ''}`} onClick={() => setMenuPrecio((v) => !v)} aria-expanded={menuPrecio}>
+                  Precio{precio ? ' (1)' : ''} <span aria-hidden="true">▾</span>
+                </button>
+                {menuPrecio && (
+                  <div className={`${styles.menu} ${styles.menuPrecio}`}>
+                    <FiltroPrecio limites={limites} valor={precio} alCambiar={setPrecio} contar={contarPrecio} />
+                  </div>
+                )}
+              </div>
+            )}
             <div className={styles.desplegable} ref={menuRef}>
               <button className={styles.disparador} onClick={() => setMenuEstilo((v) => !v)} aria-expanded={menuEstilo}>
                 Estilo{estilosActivos.length ? ` (${estilosActivos.length})` : ''} <span aria-hidden="true">▾</span>
@@ -186,8 +226,11 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
         </div>
 
         {/* Filtros activos como etiquetas */}
-        {estilosActivos.length > 0 && (
+        {(estilosActivos.length > 0 || precio) && (
           <div className={styles.etiquetas}>
+            {precio && (
+              <button onClick={() => setPrecio(null)}>{textoPrecio} <span aria-hidden="true">×</span></button>
+            )}
             {estilosActivos.map((s) => (
               <button key={s} onClick={() => alternarEstilo(s)}>
                 {estilos.find((e) => e.slug === s)?.nombre} <span aria-hidden="true">×</span>
@@ -261,6 +304,12 @@ export default function Catalogo({ productos, categorias, estilos, inicial }) {
                 </label>
               ))}
             </fieldset>
+            {limites && (
+              <fieldset>
+                <legend>Precio</legend>
+                <FiltroPrecio limites={limites} valor={precio} alCambiar={setPrecio} contar={contarPrecio} />
+              </fieldset>
+            )}
             <fieldset>
               <legend>Ordenar por</legend>
               {ORDENES.map((o) => (

@@ -1,0 +1,17 @@
+.boton {
+  position: fixed; right: 22px; bottom: 22px; z-index: 46;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #25d366; color: #fff;
+  box-shadow: 0 6px 18px rgba(74, 52, 40, 0.22);
+  transition: transform var(--transicion), bottom var(--transicion);
+}
+.boton:hover { transform: scale(1.07); }
+.boton svg { width: 30px; height: 30px; }
+
+@media (max-width: 900px) {
+  .boton { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  .boton svg { width: 28px; height: 28px; }
+  /* En la ficha, cuando aparece la barra de compra fija, el botón sube para no taparla */
+  :global(body.con-barra-compra) .enFicha { bottom: 84px; }
+}

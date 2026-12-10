@@ -21,6 +21,8 @@ export default function Tablero() {
   const anioActual = new Date().getFullYear();
   const [anio, setAnio] = useState(anioActual);
   const [tipo, setTipo] = useState('reales');
+  // Qué ventas suman: 'todas' (todo menos canceladas) o 'cobradas' (pagadas, enviadas o entregadas)
+  const [estado, setEstado] = useState('todas');
   const [anios, setAnios] = useState([anioActual]);
   const [resumen, setResumen] = useState(null);
   const [meses, setMeses] = useState(null);
@@ -33,7 +35,7 @@ export default function Tablero() {
   }, [sb, anioActual]);
 
   useEffect(() => {
-    const r = { p_desde: new Date(anio, 0, 1).toISOString(), p_hasta: new Date(anio + 1, 0, 1).toISOString(), p_tipo: tipo };
+    const r = { p_desde: new Date(anio, 0, 1).toISOString(), p_hasta: new Date(anio + 1, 0, 1).toISOString(), p_tipo: tipo, p_estado: estado };
     setMeses(null);
     Promise.all([sb.rpc('resumen_ventas', r), sb.rpc('ventas_por_periodo', { p_agrupar: 'mes', ...r })]).then(([a, b]) => {
       if (a.error) { setError('No se pudo cargar el tablero. Revisa que los archivos 08 y 10 de Supabase se hayan ejecutado.'); return; }
@@ -45,7 +47,7 @@ export default function Tablero() {
         return { i, nombre, corto: MESES_CORTOS[i], ventas, costo, margen: ventas - costo, unidades: Number(fila?.unidades || 0), pedidos: Number(fila?.pedidos || 0) };
       }));
     });
-  }, [anio, tipo, sb]);
+  }, [anio, tipo, estado, sb]);
 
   const maxVentas = useMemo(() => Math.max(1, ...(meses || []).map((m) => m.ventas)), [meses]);
   const maxMargen = useMemo(() => Math.max(1, ...(meses || []).map((m) => Math.abs(m.margen))), [meses]);
@@ -63,11 +65,17 @@ export default function Tablero() {
   return (
     <>
       <div className={styles.barraTablero}>
-        <h1 className={styles.titulo}>Resultados {anio}{tipo === 'prueba' ? ' · ventas de prueba' : tipo === 'todas' ? ' · reales y de prueba' : ''}</h1>
+        <h1 className={styles.titulo}>Resultados {anio}{tipo === 'prueba' ? ' · ventas de prueba' : tipo === 'todas' ? ' · reales y de prueba' : ''}{estado === 'cobradas' ? ' · solo cobradas' : ''}</h1>
         <div className={styles.filtrosGrafica}>
         <div className={styles.segmentos} role="group" aria-label="Tipo de ventas">
           {[['reales', 'Reales'], ['prueba', 'Pruebas'], ['todas', 'Todas']].map(([k, t]) => (
             <button key={k} type="button" aria-pressed={tipo === k} onClick={() => setTipo(k)}>{t}</button>
+          ))}
+        </div>
+        <div className={styles.segmentos} role="group" aria-label="Qué ventas suman">
+          {[['todas', 'Registradas'], ['cobradas', 'Cobradas']].map(([k, t]) => (
+            <button key={k} type="button" aria-pressed={estado === k} onClick={() => setEstado(k)}
+              title={k === 'todas' ? 'Todas las ventas registradas, menos las canceladas' : 'Solo ventas pagadas, enviadas o entregadas'}>{t}</button>
           ))}
         </div>
         <select className={styles.selectBonito} value={anio} onChange={(e) => setAnio(Number(e.target.value))} aria-label="Año">

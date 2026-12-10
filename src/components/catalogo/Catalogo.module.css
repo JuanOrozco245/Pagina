@@ -222,3 +222,7 @@
   .frase { flex-basis: 100%; }
 }
 @media (max-width: 760px) { .migas { display: none; } }
+
+/* Filtro por precio */
+.menuPrecio { padding: 16px; min-width: 300px; }
+.disparadorActivo { border-color: var(--texto) !important; }
